@@ -1,0 +1,107 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Task {
+    String description;
+    boolean isCompleted;
+
+    Task(String description) {
+        this.description = description;
+        this.isCompleted = false;
+    }
+
+    @Override
+    public String toString() {
+        return (isCompleted ? "[✓] " : "[ ] ") + description;
+    }
+}
+
+public class ToDoListApp {
+    public static void main(String[] args) {
+        ArrayList<Task> tasks = new ArrayList<>();
+        Scanner scanner = new Scanner(System.in);
+        boolean running = true;
+
+        while (running) {
+            System.out.println("\n--- TO-DO LIST MENU ---");
+            System.out.println("1. Add a task");
+            System.out.println("2. View all tasks");
+            System.out.println("3. Mark task as completed");
+            System.out.println("4. Delete a task");
+            System.out.println("5. Exit");
+            System.out.print("Choose an option (1-5): ");
+
+            if (!scanner.hasNextInt()) {
+                System.out.println("Invalid input. Please enter a number between 1 and 5.");
+                scanner.next(); 
+                continue;
+            }
+
+            int choice = scanner.nextInt();
+            scanner.nextLine(); // Clear the newline buffer
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter task description: ");
+                    String desc = scanner.nextLine();
+                    tasks.add(new Task(desc));
+                    System.out.println("Task added!");
+                    break;
+
+                case 2:
+                    System.out.println("\nYour Tasks:");
+                    if (tasks.isEmpty()) {
+                        System.out.println("No tasks found.");
+                    } else {
+                        for (int i = 0; i < tasks.size(); i++) {
+                            System.out.println((i + 1) + ". " + tasks.get(i));
+                        }
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Enter task number to mark as completed: ");
+                    if (scanner.hasNextInt()) {
+                        int completeIndex = scanner.nextInt() - 1;
+                        scanner.nextLine();
+                        if (completeIndex >= 0 && completeIndex < tasks.size()) {
+                            tasks.get(completeIndex).isCompleted = true;
+                            System.out.println("Task marked as completed!");
+                        } else {
+                            System.out.println("Invalid task number.");
+                        }
+                    } else {
+                        System.out.println("Please enter a valid number.");
+                        scanner.next();
+                    }
+                    break;
+
+                case 4:
+                    System.out.print("Enter task number to delete: ");
+                    if (scanner.hasNextInt()) {
+                        int deleteIndex = scanner.nextInt() - 1;
+                        scanner.nextLine();
+                        if (deleteIndex >= 0 && deleteIndex < tasks.size()) {
+                            tasks.remove(deleteIndex);
+                            System.out.println("Task deleted!");
+                        } else {
+                            System.out.println("Invalid task number.");
+                        }
+                    } else {
+                        System.out.println("Please enter a valid number.");
+                        scanner.next();
+                    }
+                    break;
+
+                case 5:
+                    running = false;
+                    System.out.println("Exiting To-Do List. Goodbye!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Please select 1-5.");
+            }
+        }
+        scanner.close();
+    }
+}
