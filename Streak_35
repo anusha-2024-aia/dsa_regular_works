@@ -1,0 +1,26 @@
+class Solution {
+    boolean twoSum(int arr[], int target) {
+        // code here
+        // for(int i=0; i<arr.length-1; i++){
+        //     int sum = arr[i] + arr[i+1];
+        //     if(sum == target){
+        //         return true;
+        //     }
+        // }
+        // return false;
+        
+        HashSet<Integer> res = new HashSet<>();
+        
+        for(int i=0; i<=arr.length-1; i++){
+            int current = arr[i];
+            int required = target - current;
+            if(res.contains(required)){
+                return true;
+            }
+            res.add(required);
+            
+        }
+        return false;
+        
+    }
+}
