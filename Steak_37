@@ -1,0 +1,16 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        String name = sc.nextLine();
+        int age = Integer.parseInt(sc.nextLine().trim());
+        double gpa = Double.parseDouble(sc.nextLine().trim());
+
+        System.out.printf("%-6s: %s%n", "Name", name);
+        System.out.printf("%-6s: %d%n", "Age", age);
+        System.out.printf("%-6s: %.2f%n", "GPA", gpa);
+    }
+}
