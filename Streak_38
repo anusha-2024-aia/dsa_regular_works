@@ -1,0 +1,32 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int cloth = sc.nextInt();
+        String text = sc.next();
+        double price = Double.parseDouble(text);
+        int stitch = sc.nextInt();
+
+        // Convert centimetres into metres
+        double metres = cloth / 100.0;
+
+        // Calculate cloth cost in paise
+        long rate = Math.round(metres * price * 100);
+
+        // Add stitching charge in paise
+        long bill = rate + (long) stitch * 100;
+
+        // Round bill to whole rupees
+        long pay = Math.round(bill / 100.0);
+
+        // Print bill in rupees and paise
+        System.out.printf("Bill: Rs %d.%02d%n", bill / 100, bill % 100);
+
+        System.out.println("Pay: Rs " + pay);
+
+        sc.close();
+    }
+}
